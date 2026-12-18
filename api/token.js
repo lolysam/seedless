@@ -1,0 +1,13 @@
+export default async function handler (req, res) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8')
+  try {
+    const q = (req.query && req.query.q) || ''
+    const upstream = await fetch(`https://lite-api.jup.ag/tokens/v2/search?query=${encodeURIComponent(q)}`)
+    const data = await upstream.json()
+    res.status(200)
+    res.send(JSON.stringify(data))
+  } catch (e) {
+    res.status(500)
+    res.send(JSON.stringify({ error: String(e && e.message || e) }))
+  }
+}

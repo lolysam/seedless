@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="420" viewBox="0 0 1500 420">
+  <g transform="translate(70 122) scale(1.2) translate(-32 -32)" color="#0B0B0F">
+  <path d="M22 12H15a3 3 0 0 0-3 3v7M42 12h7a3 3 0 0 1 3 3v7M49 42v7a3 3 0 0 1-3 3h-7M15 42v7a3 3 0 0 0 3 3h7" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="15" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+  <circle cx="32" cy="32" r="6" fill="currentColor"/>
+</g>
+  <text x="160" y="210" font-family="Geist" font-weight="700" font-size="140" letter-spacing="-6" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="#0B0B0F">seedless</text>
+  <text x="164" y="282" font-family="Geist Mono" font-size="20" letter-spacing="7" fill="#8A8490">NO SEED PHRASE. JUST YOU.</text>
+</svg>

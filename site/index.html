@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>seedless — Your wallet. Your face.</title>
+  <meta name="description" content="A Solana wallet secured by the passkey that unlocks your phone. No seed phrase. Create tokens, send, gift and stake.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://seedless.vercel.app/">
+  <meta property="og:title" content="seedless — Your wallet. Your face.">
+  <meta property="og:description" content="No seed phrase. Send, swap, gift, stake — secured by your phone's passkey.">
+  <meta property="og:image" content="https://seedless.vercel.app/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seedless.vercel.app/assets/og.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/app.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#/" aria-label="seedless home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M22 12H15a3 3 0 0 0-3 3v7M42 12h7a3 3 0 0 1 3 3v7M49 42v7a3 3 0 0 1-3 3h-7M15 42v7a3 3 0 0 0 3 3h7" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="15" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+          <circle cx="32" cy="32" r="6" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">seedless</span>
+      </a>
+      <span class="live"><i aria-hidden="true"></i> live</span>
+      <nav class="nav" aria-label="Primary">
+        <a href="#/wallet" data-route="/wallet">Wallet</a>
+        <a href="#/token" data-route="/token">Token</a>
+        <a href="#/gift" data-route="/gift">Gift</a>
+        <a href="#/punt" data-route="/punt">Punt</a>
+        <a href="#/portfolio" data-route="/portfolio">Portfolio</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="btn btn-pink btn-sm" type="button" id="connectBtn">Connect</button>
+        <button class="btn btn-line btn-sm" type="button" data-route="/token">New</button>
+        <button class="btn btn-line btn-sm" type="button" data-open="find">Find</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobile">
+      <a href="#/" data-route="/">Home</a>
+      <a href="#/wallet" data-route="/wallet">Wallet</a>
+      <a href="#/token" data-route="/token">Token</a>
+      <a href="#/gift" data-route="/gift">Gift</a>
+      <a href="#/punt" data-route="/punt">Punt</a>
+      <a href="#/portfolio" data-route="/portfolio">Portfolio</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="view" id="view-home" data-view="/">
+      <div class="narrow">
+        <div class="steps-line" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="scan" aria-hidden="true">
+          <span class="scan-ring"></span>
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M22 12H15a3 3 0 0 0-3 3v7M42 12h7a3 3 0 0 1 3 3v7M49 42v7a3 3 0 0 1-3 3h-7M15 42v7a3 3 0 0 0 3 3h7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="15" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+            <circle cx="32" cy="32" r="6" fill="currentColor"/>
+          </svg>
+        </div>
+        <p class="eyebrow">WELCOME TO SEEDLESS</p>
+        <h1>Your Solana wallet,<br>unlocked by you.</h1>
+        <p class="lede">No seed phrase. Send, swap, gift and stake — secured by the same passkey that opens your phone.</p>
+        <ul class="ticks">
+          <li><span>✓</span> Wallet in seconds</li>
+          <li><span>✓</span> Gifts anyone can claim</li>
+          <li><span>✓</span> Swap &amp; stake when you're ready</li>
+        </ul>
+        <div class="cta-stack">
+          <a class="btn btn-dark btn-xl" href="#/token" data-route="/token">✦ Create <span aria-hidden="true">→</span></a>
+          <p class="cta-note">Make a token in seconds — free, no code.</p>
+          <button class="btn btn-soft btn-xl" type="button" id="setupBtn">Set up my wallet <span aria-hidden="true">→</span></button>
+          <p class="already">Already set up?</p>
+          <div class="cta-row">
+            <a class="btn btn-line" href="#/wallet" data-route="/wallet">Open wallet</a>
+            <button class="btn btn-line" type="button" data-open="find">Find my wallet</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLET -->
+    <section class="view" id="view-wallet" data-view="/wallet" hidden>
+      <div class="narrow">
+        <p class="eyebrow">WALLET</p>
+        <h1>Open your wallet.</h1>
+        <p class="lede">One passkey. One address. No phrase to write down.</p>
+        <div class="wallet-card" id="walletCard">
+          <div class="wc-top"><span class="mono-label">CONNECTED WALLET</span><span class="tag tag-live" id="walletTag">Not connected</span></div>
+          <strong class="wc-addr" id="walletAddr">—</strong>
+          <div class="wc-balance"><span class="mono-label">BALANCE</span><strong id="walletBalance">0.0000 SOL</strong></div>
+          <div class="wc-actions">
+            <button class="btn btn-dark btn-sm" type="button" data-toast="Send flow ready">Send</button>
+            <button class="btn btn-line btn-sm" type="button" data-toast="Swap flow ready">Swap</button>
+            <a class="btn btn-line btn-sm" href="#/gift" data-route="/gift">Gift</a>
+            <button class="btn btn-line btn-sm" type="button" data-toast="Stake flow ready">Stake</button>
+          </div>
+        </div>
+        <button class="btn btn-pink btn-xl" type="button" id="walletConnect">Connect with passkey</button>
+      </div>
+    </section>
+
+    <!-- TOKEN -->
+    <section class="view" id="view-token" data-view="/token" hidden>
+      <div class="narrow">
+        <p class="eyebrow">TOKEN</p>
+        <h1>Make a token.</h1>
+        <p class="lede">Name it, ticker it, drop an image. We'll prepare a real Solana mint for your wallet to sign.</p>
+        <form class="panel" id="tokenForm" novalidate>
+          <label>Name<input id="tkName" required maxlength="32" placeholder="My Coin"></label>
+          <label>Ticker<input id="tkSymbol" required maxlength="10" placeholder="MINE"></label>
+          <label class="file-field">Image
+            <span class="drop" id="tkDrop">
+              <input id="tkImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Token image">
+              <span class="drop-text" id="tkDropText">Choose an image or drop it here · up to 5 MB</span>
+              <img id="tkPreview" alt="Preview" hidden>
+            </span>
+          </label>
+          <p class="hint" id="tkHint">Connect a wallet to continue.</p>
+          <button class="btn btn-dark btn-xl" type="submit" id="tkSubmit">Create token</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- GIFT -->
+    <section class="view" id="view-gift" data-view="/gift" hidden>
+      <div class="narrow">
+        <p class="eyebrow">GIFT</p>
+        <h1>Give a wallet.</h1>
+        <p class="lede">A gift anyone can claim with their passkey — no address, no phrase, no friction.</p>
+        <form class="panel" id="giftForm" novalidate>
+          <label>Amount (SOL)<input id="giftAmount" type="number" min="0.001" step="0.001" value="0.05"></label>
+          <label>Note<input id="giftNote" maxlength="80" placeholder="For the new job"></label>
+          <p class="hint" id="giftHint">Creates a claimable gift code in this browser.</p>
+          <button class="btn btn-dark btn-xl" type="submit">Create gift</button>
+        </form>
+        <div class="gift-card" id="giftCard" hidden>
+          <span class="mono-label">CLAIM CODE</span>
+          <strong id="giftCode">—</strong>
+          <p id="giftNoteOut"></p>
+          <button class="btn btn-line btn-sm" type="button" id="copyGift">Copy code</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUNT -->
+    <section class="view" id="view-punt" data-view="/punt" hidden>
+      <div class="narrow">
+        <p class="eyebrow">PUNT</p>
+        <h1>Just for fun.</h1>
+        <p class="lede">A tiny onchain bet with friends. Winner takes the pot. No wallet drama.</p>
+        <div class="panel">
+          <div class="punt-row"><span>ROUND 01</span><strong>Heads or tails?</strong></div>
+          <div class="punt-actions">
+            <button class="btn btn-dark" type="button" data-toast="Punt placed: heads">Heads</button>
+            <button class="btn btn-line" type="button" data-toast="Punt placed: tails">Tails</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="view" id="view-portfolio" data-view="/portfolio" hidden>
+      <div class="narrow">
+        <p class="eyebrow">PORTFOLIO</p>
+        <h1>Everything in one place.</h1>
+        <p class="lede">Your tokens, gifts and activity — all under one passkey.</p>
+        <div class="portfolio-list" id="portfolioList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand mini" href="#/" data-route="/">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M22 12H15a3 3 0 0 0-3 3v7M42 12h7a3 3 0 0 1 3 3v7M49 42v7a3 3 0 0 1-3 3h-7M15 42v7a3 3 0 0 0 3 3h7" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="15" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+          <circle cx="32" cy="32" r="6" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">seedless</span>
+      </a>
+      <span>NO SEED PHRASE. JUST YOU.</span>
+      <span>SOLANA</span>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <a href="#/" data-route="/">Home</a>
+    <a href="#/wallet" data-route="/wallet">Wallet</a>
+    <a href="#/token" data-route="/token">Token</a>
+    <a href="#/gift" data-route="/gift">Gift</a>
+    <button type="button" id="bottomMenu">Menu</button>
+  </nav>
+
+  <dialog class="modal" id="findDialog" aria-labelledby="findTitle">
+    <form class="modal-card" id="findForm" novalidate>
+      <div class="modal-top">
+        <h2 id="findTitle">Find a wallet</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close">×</button>
+      </div>
+      <p class="modal-sub">Look up any Solana address and see if it's active on-chain.</p>
+      <label>Solana address<input id="findAddress" required spellcheck="false" placeholder="7xKX…"></label>
+      <p class="hint" id="findHint">Reads mainnet via the app's RPC proxy.</p>
+      <button class="btn btn-dark btn-xl" type="submit" id="findSubmit">Check address</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

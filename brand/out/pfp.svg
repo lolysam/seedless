@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  
+  <defs>
+    <radialGradient id="a" cx="18%" cy="0%" r="82%"><stop offset="0" stop-color="#FBD9EC" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b" cx="88%" cy="18%" r="70%"><stop offset="0" stop-color="#E9E1FF" stop-opacity=".7"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5007D"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <rect width="1024" height="1024" fill="url(#a)"/>
+  <rect width="1024" height="1024" fill="url(#b)"/>
+  <circle cx="512" cy="512" r="332" fill="none" stroke="url(#g)" stroke-opacity=".22" stroke-width="2"/>
+  <circle cx="512" cy="512" r="264" fill="none" stroke="url(#g)" stroke-opacity=".14" stroke-width="2" stroke-dasharray="3 10"/>
+  <g transform="translate(512 512) scale(7.2) translate(-32 -32)">
+    
+  <path d="M22 12H15a3 3 0 0 0-3 3v7M42 12h7a3 3 0 0 1 3 3v7M49 42v7a3 3 0 0 1-3 3h-7M15 42v7a3 3 0 0 0 3 3h7" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="15" stroke="url(#g)" stroke-opacity=".25" stroke-width="2"/>
+  <circle cx="32" cy="32" r="6" fill="url(#g)"/>
+
+  </g>
+</svg>
