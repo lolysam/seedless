@@ -24,7 +24,7 @@ p,h1,h2{margin:0}input{font:inherit}
 .live i{width:5px;height:5px;border-radius:50%;background:#2BB35C}
 .nav{display:flex;align-items:center;gap:22px;margin-left:18px}
 .nav a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut)}
-.nav a::before{content:"";width:13px;height:13px;border:1px solid currentColor;border-radius:3px;opacity:.4}
+.nav a svg{width:14px;height:14px;flex:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .nav a[aria-current="page"]{color:var(--ink)}
 .bar-actions{display:flex;align-items:center;gap:7px;margin-left:auto}
 .menu-btn{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:8px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
@@ -106,7 +106,7 @@ h1{text-align:center;font:700 clamp(38px,5.2vw,52px)/1.04 var(--display);letter-
 .brand.mini .brand-name{font-size:15px}
 .bottom-nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,1fr);gap:4px}
 .bottom-nav a,.bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;font:500 9px/1 var(--display);color:var(--mut);background:none;border:0}
-.bottom-nav a::before,.bottom-nav button::before{content:"";width:18px;height:18px;border:1px solid currentColor;border-radius:5px;opacity:.5}
+.bottom-nav a svg,.bottom-nav button svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .bottom-nav a[aria-current="page"]{color:var(--pink)}
 .toast{position:fixed;left:50%;bottom:26px;z-index:100;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:999px;background:var(--ink);color:#fff;font:400 11px/1.45 var(--mono);box-shadow:0 16px 40px rgba(11,11,15,.25);transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 .toast.show{opacity:1;transform:translate(-50%,0)}
