@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seedless.vercel.app/sitemap.xml
+Sitemap: https://seedless.onrender.com/sitemap.xml

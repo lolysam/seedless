@@ -20,4 +20,4 @@ Local: `npm run serve` → `http://localhost:4198`
 QA: `npm run qa` (headless Edge, 23 checks, screenshots in `qa/`)  
 Brand: `npm run brand` · `npm run banner`
 
-Canonical URL in the files is `https://seedless.vercel.app/`; update after choosing a deployment URL.
+Canonical URL in the files is `https://seedless.onrender.com/`; update after choosing a deployment URL.
