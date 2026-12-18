@@ -65,6 +65,34 @@ async function confirmSignature (sig, blockhash, lastValidBlockHeight) {
   }
 }
 
+const LAUNCHED_CA = 'BsT49UVSbR1w6Q8RcqY57AVE3XKRuMhYKpyC4WJSSDLS'
+
+async function loadLaunchedToken () {
+  try {
+    const program = new PublicKey('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s')
+    const [pda] = PublicKey.findProgramAddressSync(
+      [new TextEncoder().encode('metadata'), program.toBuffer(), new PublicKey(LAUNCHED_CA).toBuffer()],
+      program,
+    )
+    const info = await rpc('getAccountInfo', [pda.toBase58(), { encoding: 'base64' }])
+    const raw = info && info.value && info.value.data && info.value.data[0]
+    if (!raw) return
+    const bytes = Uint8Array.from(atob(raw), (c) => c.charCodeAt(0))
+    const view = new DataView(bytes.buffer)
+    const readField = (offset, size) => {
+      const len = view.getUint32(offset, true)
+      const text = new TextDecoder().decode(bytes.slice(offset + 4, offset + 4 + Math.min(len, size))).replace(/\0/g, '').trim()
+      return text
+    }
+    const name = readField(65, 32)
+    const symbol = readField(101, 10)
+    if (name) $('#launchedName').textContent = name.toUpperCase()
+    if (symbol) $('#launchedSymbol').textContent = `$${symbol}`
+  } catch {
+    /* token metadata not readable yet — keep the CA card */
+  }
+}
+
 /* ---------------- wallet ---------------- */
 async function connect () {
   const p = window.solana && window.solana.isPhantom ? window.solana : window.solflare
@@ -244,6 +272,11 @@ function init () {
   renderRoute()
   renderWallet()
   renderPortfolio()
+
+  loadLaunchedToken()
+  $('#copyLaunchedCa').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(LAUNCHED_CA); toast('Contract address copied.') } catch { toast('Copy failed — select the address manually.') }
+  })
 
   $('#connectBtn').addEventListener('click', () => connect().catch((e) => toast(e.message)))
   $('#walletConnect').addEventListener('click', () => connect().catch((e) => toast(e.message)))
