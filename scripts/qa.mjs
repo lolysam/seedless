@@ -70,7 +70,11 @@ let upj={}
 try {
   const up=await fetch(base+'/api/upload',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'qa.png',data:'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='})})
   upj=await up.json()
-  check('upload works',up.status===200&&/^https:\/\//.test(upj.url||''),JSON.stringify(upj))
+  check('upload works',up.status===200&&/^(\/api\/file\/|https:\/\/)/.test(upj.url||''),JSON.stringify(upj))
+  if (/^\/api\/file\//.test(upj.url || '')) {
+    const f = await fetch(base + upj.url)
+    check('uploaded file served',f.status===200&&/image\/png/.test(f.headers.get('content-type')||''),`${f.status} ${f.headers.get('content-type')}`)
+  }
 } catch(e) {
   check('upload works',false,e.message)
 }

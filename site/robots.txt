@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seedless.onrender.com/sitemap.xml
+Sitemap: https://seedless-app.pages.dev/sitemap.xml

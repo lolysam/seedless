@@ -1,0 +1,7 @@
+name = "seedless-app"
+pages_build_output_dir = "site"
+compatibility_date = "2026-12-18"
+
+[[kv_namespaces]]
+binding = "SEEDLESS_UPLOADS"
+id = "aef3944ef092485781eb6ea0fcbba1d8"

@@ -56,48 +56,14 @@ function proxyRpc (body) {
   })
 }
 
-async function uploadAsset (name, bytes) {
-  const safeName = String(name).replace(/[^A-Za-z0-9._-]/g, '_').slice(-80)
-  const hosts = [
-    { url: 'https://catbox.moe/user/api.php', build: () => {
-      const f = new FormData()
-      f.append('reqtype', 'fileupload')
-      f.append('fileToUpload', new Blob([bytes]), safeName)
-      return f
-    } },
-    { url: 'https://uguu.se/upload.php', json: true, build: () => {
-      const f = new FormData()
-      f.append('files[]', new Blob([bytes]), safeName)
-      return f
-    } },
-    { url: 'https://litterbox.catbox.moe/resources/internals/api.php', build: () => {
-      const f = new FormData()
-      f.append('reqtype', 'fileupload')
-      f.append('time', '72h')
-      f.append('fileToUpload', new Blob([bytes]), safeName)
-      return f
-    } },
-  ]
-  let last = ''
-  for (const host of hosts) {
-    try {
-      const up = await fetch(host.url, {
-        method: 'POST', body: host.build(), headers: { 'user-agent': 'Mozilla/5.0' },
-      })
-      const text = (await up.text()).trim()
-      if (host.json) {
-        const data = JSON.parse(text)
-        const url = data && data.files && data.files[0] && data.files[0].url
-        if (url) return url
-      } else if (up.ok && /^https?:\/\//.test(text)) {
-        return text
-      }
-      last = text.slice(0, 120)
-    } catch (e) {
-      last = e.message
-    }
-  }
-  throw new Error(`Upload failed: ${last}`)
+const localUploads = new Map()
+
+function storeAsset (name, bytes) {
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
+  const ext = String(name).split('.').pop().toLowerCase()
+  const type = ext === 'png' ? 'image/png' : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : ext === 'webp' ? 'image/webp' : ext === 'gif' ? 'image/gif' : 'application/octet-stream'
+  localUploads.set(id, { bytes, type })
+  return `/api/file/${id}`
 }
 
 createServer(async (req, res) => {
@@ -121,8 +87,16 @@ createServer(async (req, res) => {
         json(res, 400, { error: 'File must be between 1 byte and 5 MB.' })
         return
       }
-      const uploaded = await uploadAsset(payload.name || 'file.bin', bytes)
+      const uploaded = storeAsset(payload.name || 'file.bin', bytes)
       json(res, 200, { url: uploaded })
+      return
+    }
+    if (url.pathname.startsWith('/api/file/')) {
+      const id = url.pathname.split('/').pop()
+      const file = localUploads.get(id)
+      if (!file) { res.writeHead(404, headers); res.end('Not found'); return }
+      res.writeHead(200, { 'content-type': file.type, 'cache-control': 'public, max-age=31536000, immutable', ...headers })
+      res.end(file.bytes)
       return
     }
     if (url.pathname === '/api/dex') {
